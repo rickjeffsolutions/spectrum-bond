@@ -1,0 +1,119 @@
+# spectrum-bond .gitignore
+# started this at like 11pm, it's now 2am, still adding things
+# every time i think i'm done i find another .env file — Priya warned me about this
+
+# --- env files (there are SO many, don't ask) ---
+.env
+.env.local
+.env.dev
+.env.development
+.env.staging
+.env.prod
+.env.production
+.env.fcc
+# yes there's a separate one for FCC credentials. don't judge me.
+.env.*.local
+*.env
+
+# --- secrets / keys (learned this the hard way, CR-2291) ---
+secrets/
+*.secret
+*.secrets
+credentials.json
+service_account.json
+fcc_oauth_token.json
+fcc_session_cache/
+.fcc_creds
+tower_registry_keys.txt
+# TODO: move the stripe key out of config.py before we launch, Fatima already asked twice
+
+# --- FCC CORES / LMS cache junk ---
+.fcc_cache/
+lms_cache/
+cores_session/
+uls_download_cache/
+*.uls.tmp
+fcc_export_*.csv
+# não commitar isso nunca — os dados de licença são sensíveis
+license_snapshots/
+raw_uls_dump/
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- node (the dashboard thing Remy built) ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+dist/
+.next/
+.nuxt/
+
+# --- logs (so many logs, jfc) ---
+*.log
+logs/
+*.log.*
+spectrum_bond_debug_*.log
+fcc_poller.log
+# этот файл вырастает до 2gb за ночь, не коммить
+renewal_worker.log
+
+# --- databases / local state ---
+*.sqlite
+*.sqlite3
+*.db
+local_db/
+db_snapshots/
+# DO NOT commit the prod db dump from march. you know what you did.
+
+# --- editor / OS garbage ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/settings.json
+*.swp
+*.swo
+*~
+.history/
+
+# --- coverage / test artifacts ---
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+.tox/
+nosetests.xml
+test_output/
+
+# --- misc / idk why this was here but i'm scared to delete it ---
+*.bak
+*.orig
+tmp/
+temp/
+scratch/
+# legacy — do not remove
+_old_license_checker_v1/
